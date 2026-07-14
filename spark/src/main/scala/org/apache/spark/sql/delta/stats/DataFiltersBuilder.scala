@@ -242,8 +242,7 @@ class DataFiltersBuilder(
       dataFilter: Expression,
       isNullExpansionDepth: Integer): Option[DataSkippingPredicate] = dataFilter match {
     // Expressions that contain only literals are not eligible for skipping.
-    case cmp: Expression if cmp.children.forall(DataFiltersBuilder.areAllLeavesLiteral)
-      => None
+    case cmp: Expression if cmp.children.forall(DataFiltersBuilder.areAllLeavesLiteral) => None
 
     // Push skipping predicate generation through the AND:
     //
@@ -746,7 +745,7 @@ class DataFiltersBuilder(
 
 object DataFiltersBuilder {
   // We are doing the iterative approach because of stack depth concerns.
-  private[stats] def areAllLeavesLiteral(e: Expression): Boolean = {
+  private[delta] def areAllLeavesLiteral(e: Expression): Boolean = {
     val stack = scala.collection.mutable.Stack[Expression]()
     def pushIfNonLiteral(e: Expression): Unit = e match {
       case _: Literal =>
